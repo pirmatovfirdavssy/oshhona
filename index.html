@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ошхона — Меню</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">Ошхона</div>
+    </div>
+
+    <!-- PARTICLES -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- SETTINGS BACKDROP -->
+    <div class="settings-backdrop" id="settingsBackdrop" onclick="closeSettings()"></div>
+
+    <!-- SETTINGS PANEL -->
+    <div class="settings-panel" id="settingsPanel">
+        <button class="settings-close" onclick="closeSettings()"><i class="fas fa-times"></i></button>
+        <div class="settings-section">
+            <div class="settings-title" data-i18n="theme_label">Тема оформления</div>
+            <div class="theme-options">
+                <button class="theme-btn active" data-theme-val="dark" onclick="setTheme('dark')">
+                    <span class="theme-btn-icon">🌙</span><span class="theme-btn-name" data-i18n="dark">Тёмная</span>
+                </button>
+                <button class="theme-btn" data-theme-val="light" onclick="setTheme('light')">
+                    <span class="theme-btn-icon">☀️</span><span class="theme-btn-name" data-i18n="light">Светлая</span>
+                </button>
+                <button class="theme-btn" data-theme-val="warm" onclick="setTheme('warm')">
+                    <span class="theme-btn-icon">🟤</span><span class="theme-btn-name" data-i18n="warm">Чайхона</span>
+                </button>
+            </div>
+        </div>
+        <div class="settings-section">
+            <div class="settings-title" data-i18n="lang_label">Язык</div>
+            <div class="lang-options">
+                <button class="lang-btn active" data-lang="ru" onclick="setLang('ru')">
+                    <span class="lang-flag">🇷🇺</span><span class="lang-name">Русский</span>
+                </button>
+                <button class="lang-btn" data-lang="tj" onclick="setLang('tj')">
+                    <span class="lang-flag">🇹🇯</span><span class="lang-name">Тоҷикӣ</span>
+                </button>
+                <button class="lang-btn" data-lang="uz" onclick="setLang('uz')">
+                    <span class="lang-flag">🇺🇿</span><span class="lang-name">O'zbekcha</span>
+                </button>
+                <button class="lang-btn" data-lang="en" onclick="setLang('en')">
+                    <span class="lang-flag">🇬🇧</span><span class="lang-name">English</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="header-logo-icon">🍲</div>
+                <span class="header-name">Ошхона</span>
+            </div>
+            <div class="header-right">
+                <button class="header-btn" onclick="openSettings()" aria-label="Настройки"><i class="fas fa-cog"></i></button>
+                <a href="tel:+992900123456" class="header-btn" aria-label="Позвонить"><i class="fas fa-phone"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge"><span data-i18n="hero_badge">С 1998 года</span></div>
+            <h1 class="hero-title"><span class="gold" data-i18n="hero_title_text">Ошхона</span></h1>
+            <p class="hero-sub" data-i18n="hero_sub">Вкусно • быстро • свежо • удобно</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn btn-primary"><i class="fas fa-utensils"></i> <span data-i18n="menu_btn">Меню</span></a>
+                <a href="tel:+992900123456" class="btn btn-outline"><i class="fas fa-phone"></i> <span data-i18n="call_btn">Позвонить</span></a>
+                <a href="https://wa.me/992900123456" target="_blank" class="btn btn-wa"><i class="fab fa-whatsapp"></i> <span data-i18n="order_btn">Заказать</span></a>
+            </div>
+        </div>
+        <div class="hero-scroll"><a href="#menu"><i class="fas fa-chevron-down"></i></a></div>
+    </section>
+
+    <!-- SECTION NAV -->
+    <nav class="section-nav" id="sectionNav">
+        <div class="nav-inner">
+            <a href="#plov" class="nav-btn active" data-i18n="nav_plov">🍚 Плов</a>
+            <a href="#shashlyki" class="nav-btn" data-i18n="nav_shash">🍢 Шашлыки</a>
+            <a href="#first" class="nav-btn" data-i18n="nav_first">🍲 Первые</a>
+            <a href="#breakfast" class="nav-btn" data-i18n="nav_breakfast">🍳 Завтрак</a>
+            <a href="#second" class="nav-btn" data-i18n="nav_second">🍖 Вторые</a>
+            <a href="#sides" class="nav-btn" data-i18n="nav_sides">🥔 Гарниры</a>
+            <a href="#drinks" class="nav-btn" data-i18n="nav_drinks">🥤 Напитки</a>
+            <a href="#salads" class="nav-btn" data-i18n="nav_salads">🥗 Салаты</a>
+            <a href="#contact" class="nav-btn" data-i18n="nav_contact">📞 Контакты</a>
+        </div>
+    </nav>
+
+    <!-- MAIN MENU -->
+    <main class="container" id="menu">
+        <div class="menu-grid">
+
+            <!-- ПЛОВ -->
+            <section class="menu-section plov-special reveal stagger-1" id="plov">
+                <div class="section-header">
+                    <span class="section-emoji">🍚</span>
+                    <h2 class="section-title" data-i18n="plov_title">Плов</h2>
+                </div>
+                <img src="https://image.qwenlm.ai/public_source/a6beb74d-e106-472b-8a57-907904d9f6c3/1d29562f9-7024-499e-8610-4f76c12e9e8c.png" alt="Плов" class="plov-img">
+                <p class="plov-desc" data-i18n="plov_desc">Настоящий таджикский плов в казане на открытом огне. Рис девзира, молодая баранина, морковь, нут и ароматные специи.</p>
+                <div class="plov-card">
+                    <div class="plov-card-top">
+                        <div class="plov-name" data-i18n="plov_name">Плов (1 порция)</div>
+                        <div class="plov-price">25 <span class="cur">с</span></div>
+                    </div>
+                    <div class="plov-details">
+                        <div class="plov-detail"><i class="fas fa-weight-hanging"></i> 200г</div>
+                        <div class="plov-detail"><i class="fas fa-fire"></i> <span data-i18n="plov_fire">На огне</span></div>
+                        <div class="plov-detail"><i class="fas fa-clock"></i> <span data-i18n="plov_time">4 часа</span></div>
+                    </div>
+                    <a href="" target="_blank" class="order-btn">
+                        <i class="fab fa-whatsapp"></i> <span data-i18n="order_plov">Заказать плов</span>
+                    </a>
+                </div>
+                <div class="order-sub">
+                    <a href="tel:+992900123456"><i class="fas fa-phone"></i> <span data-i18n="call_for_order">Позвонить</span></a>
+                    <a href="https://t.me/oshkhona" target="_blank"><i class="fab fa-telegram-plane"></i> Telegram</a>
+                </div>
+            </section>
+
+            <!-- ШАШЛЫКИ -->
+            <section class="menu-section reveal stagger-2" id="shashlyki">
+                <div class="section-header">
+                    <span class="section-emoji">🍢</span>
+                    <h2 class="section-title" data-i18n="shash_title">Шашлыки</h2>
+                </div>
+                <div class="menu-list">
+                    <div class="menu-item"><span class="item-name" data-i18n="s1">Шашлык баранина</span><span class="item-price empty">—</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="s2">Шашлык говядина</span><span class="item-price empty">—</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="s3">Шашлык курица</span><span class="item-price empty">—</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="s4">Шашлык печень</span><span class="item-price empty">—</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="s5">Шашлык крылышки</span><span class="item-price empty">—</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="s6">Шашлык фарш</span><span class="item-price empty">—</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="s7">Шашлык рулет</span><span class="item-price empty">—</span></div>
+                </div>
+                <a href="https://wa.me/992900123456?text=Здравствуйте!%20Хочу%20заказать%20шашлык." target="_blank" class="order-btn" style="margin-top:18px">
+                    <i class="fab fa-whatsapp"></i> <span data-i18n="order_shash">Заказать шашлык</span>
+                </a>
+            </section>
+
+            <!-- ПЕРВЫЕ БЛЮДА -->
+            <section class="menu-section reveal stagger-3" id="first">
+                <div class="section-header">
+                    <span class="section-emoji">🍲</span>
+                    <h2 class="section-title" data-i18n="first_title">Первые блюда</h2>
+                </div>
+                <div class="menu-list">
+                    <div class="menu-item"><span class="item-name" data-i18n="f1">Борщ</span><span class="item-price">12с / 8с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="f2">Рассольник</span><span class="item-price">12с / 8с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="f3">Суп горох</span><span class="item-price">12с / 8с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="f4">Лагман</span><span class="item-price">12с / 8с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="f5">Мастова</span><span class="item-price">12с / 8с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="f6">Пельмени</span><span class="item-price">15с / 10с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="f7">Тефтель шурпа</span><span class="item-price">15с / 10с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="f8">Шурпа говяжья</span><span class="item-price">15с / 10с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="f9">Шурпа баранина</span><span class="item-price">15с / 10с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="f10">Галупсий шурва</span><span class="item-price">15с / 10с</span></div>
+                </div>
+            </section>
+
+            <!-- ЗАВТРАК -->
+            <section class="menu-section reveal stagger-4" id="breakfast">
+                <div class="section-header">
+                    <span class="section-emoji">🍳</span>
+                    <h2 class="section-title" data-i18n="b_title">Завтрак</h2>
+                </div>
+                <div class="menu-list">
+                    <div class="menu-item"><span class="item-name" data-i18n="b1">Яйцо</span><span class="item-price">3с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="b2">Сосиска</span><span class="item-price">3с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="b3">Колбаса (100гр)</span><span class="item-price">6с</span></div>
+                </div>
+            </section>
+
+            <!-- ВТОРЫЕ БЛЮДА -->
+            <section class="menu-section reveal stagger-5" id="second">
+                <div class="section-header">
+                    <span class="section-emoji">🍖</span>
+                    <h2 class="section-title" data-i18n="sec_title">Вторые блюда</h2>
+                </div>
+                <div class="menu-list">
+                    <div class="menu-item"><span class="item-name" data-i18n="sec1">Окорочка</span><span class="item-price">20с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="sec2">Котлета</span><span class="item-price">8с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="sec3">Печень (100гр)</span><span class="item-price">12с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="sec4">Кабоб баранина (100гр)</span><span class="item-price">30с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="sec5">Кабоб говядина (100гр)</span><span class="item-price">30с</span></div>
+                </div>
+            </section>
+
+            <!-- ГАРНИРЫ -->
+            <section class="menu-section reveal stagger-1" id="sides">
+                <div class="section-header">
+                    <span class="section-emoji">🥔</span>
+                    <h2 class="section-title" data-i18n="side_title">Гарниры</h2>
+                </div>
+                <div class="menu-list">
+                    <div class="menu-item"><span class="item-name" data-i18n="sid1">Рис</span><span class="item-price">6с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="sid2">Пюре</span><span class="item-price">6с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="sid3">Гречка</span><span class="item-price">6с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="sid4">Макароны</span><span class="item-price">6с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="sid5">Картофель фри</span><span class="item-price">6с</span></div>
+                </div>
+            </section>
+
+            <!-- НАПИТКИ -->
+            <section class="menu-section reveal stagger-2" id="drinks">
+                <div class="section-header">
+                    <span class="section-emoji">🥤</span>
+                    <h2 class="section-title" data-i18n="drink_title">Напитки</h2>
+                </div>
+                <div class="menu-list">
+                    <div class="menu-item"><span class="item-name" data-i18n="d1">Чай</span><span class="item-price">2с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="d2">Кофе чёрный</span><span class="item-price">3с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="d3">Кофе молочный</span><span class="item-price">3с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="d4">Сок абрикос</span><span class="item-price">5с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="d5">Компот</span><span class="item-price">5с</span></div>
+                </div>
+            </section>
+
+            <!-- САЛАТЫ -->
+            <section class="menu-section reveal stagger-3" id="salads">
+                <div class="section-header">
+                    <span class="section-emoji">🥗</span>
+                    <h2 class="section-title" data-i18n="salad_title">Салаты</h2>
+                </div>
+                <div class="menu-list">
+                    <div class="menu-item"><span class="item-name" data-i18n="sal1">Шакароб</span><span class="item-price">5с</span></div>
+                    <div class="menu-item"><span class="item-name" data-i18n="sal2">Салат свежий</span><span class="item-price">5с</span></div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- CONTACT -->
+    <section class="zone-contact container" style="padding-bottom:0;" id="contact">
+        <div class="menu-section reveal" style="margin-bottom:20px;">
+            <div class="section-header">
+                <span class="section-emoji">📞</span>
+                <h2 class="section-title" data-i18n="contact_title">Контакты</h2>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-head"><div class="contact-icon">📍</div><div class="contact-title" data-i18n="addr_title">Адрес</div></div>
+                <p class="contact-text" data-i18n="addr_text"><br></p>
+            </div>
+
+            <div class="map-wrap">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d48607.87748959984!2d68.75!3d38.56!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38b5dd2a0a14f0c5%3A0x7e1b08f9e1b08f9e!2sDushanbe%2C%20Tajikistan!5e0!3m2!1sen!2s!4v1700000000000" allowfullscreen loading="lazy"></iframe>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-head"><div class="contact-icon">⏰</div><div class="contact-title" data-i18n="hours_title">Часы работы</div></div>
+                <p class="contact-text" data-i18n="hours_text">Пн — Чт: <strong>8:00 — 23:00</strong><br>Пт — Сб: <strong>8:00 — 23:00</strong><br>Воскресенье: <strong>Выходной</strong></p>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-head"><div class="contact-icon">📞</div><div class="contact-title" data-i18n="phone_title">Телефон</div></div>
+                <p class="contact-text">
+                    <a href="tel:+992900123456">+992 900 123 456</a><br>
+                    <a href="tel:+992900789012">+992 900 789 012</a>
+                </p>
+            </div>
+
+            <div class="messengers">
+                <a href="https://wa.me/992900123456" target="_blank" class="msg-btn wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="https://t.me/oshkhona" target="_blank" class="msg-btn tg"><i class="fab fa-telegram-plane"></i> Telegram</a>
+                <a href="tel:+992900123456" class="msg-btn ph"><i class="fas fa-phone"></i> <span data-i18n="call_btn">Позвонить</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-logo">Ошхона</div>
+        <p class="footer-text" data-i18n="footer_text">© 2026 Все права защищены</p>
+    </footer>
+
+    <!-- FLOATING CONTACT BUTTON -->
+    <div class="floating-contact" id="floatingContact">
+        <div class="float-options" id="floatOptions">
+            <a href="https://wa.me/992900123456" target="_blank" class="float-btn wa" data-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://t.me/oshkhona" target="_blank" class="float-btn tg" data-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+            <a href="tel:+992900123456" class="float-btn call" data-label="Позвонить"><i class="fas fa-phone"></i></a>
+        </div>
+        <button class="float-toggle" id="floatToggle" onclick="toggleFloat()">
+            <i class="fas fa-headset"></i>
+        </button>
+    </div>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
